@@ -16,7 +16,7 @@ Now , it's time to explain how to figure out the part the expression matchs the 
 
 First of all, you have to know that how many types the $partOfExpr could be  
    1: ALL  "`*`"  
-      In this situation , it will always be matching
+      In this situation , result will always be matching.  
    2: Mutiple options  "`\d,(\d,)*\d`".( we use 'Regular Expresion' to descrip this situation , \d means to be number)
       In this situation ,  each `\d` will be used to try to match $partOfTime .Result will be matching if any of them matches $partOfTime.  
 
