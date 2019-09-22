@@ -1,7 +1,7 @@
 Assuming that we've got an cron job expression $cronExpr '`* * * * *`'  
 Noticing that the expression of cron job should contains 5 part.    
 Each part of it respectively represents `'minute' 'hour' 'the day of the month' 'month' 'the day of the week'`.  
-Only if all parts of the expression match the parts of $time, then the $time ($time is a timestamp) will be set as ScheduledAt of the $schedule  
+Only if all parts of the expression match the parts of $time($time is a timestamp) , then the $time will be set as ScheduledAt of the $schedule  
 
 `$schedule = Mage::getModel('cron/schedule');`  
 `$schedule->setJobCode($jobCode)`  
