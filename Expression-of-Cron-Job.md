@@ -1,7 +1,13 @@
+
+
+`$schedule = Mage::getModel('cron/schedule');`
+`$isMatch=$schedule->matchCronExpression($expr,$num);`
+
+
 I assume that you are trying to match $expr with $num ,here are several situations and variables ($expr,$from,$to,$mod)
 you need figure out what they really are
 situation 
-1: if the $expr is `'* '`
+1: if the $expr is `* `
 always be treated as ture
 
 situation 2: if the $expr is like '\d,\d,\d'
