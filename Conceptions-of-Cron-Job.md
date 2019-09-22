@@ -1,8 +1,4 @@
-
-
-`$isMatch=$schedule->matchCronExpression($expr,$num);`
-
-Assuming that , we got an cron job expression $cronExpr '`* * * * *`'  
+Assuming that we've got an cron job expression $cronExpr '`* * * * *`'  
 Noticing that the expression of cron job should contains 5 part.    
 Each part of it respectively represents `'minute' 'hour' 'the day of the month' 'month' 'the day of the week'`.  
 Only if all parts of the expression match the parts of $time, then the $time ($time is a timestamp) will be set as ScheduledAt of the $schedule  
@@ -13,6 +9,18 @@ Only if all parts of the expression match the parts of $time, then the $time ($t
          `->setStatus(Mage_Cron_Model_Schedule::STATUS_PENDING);`  
 `$schedule ->trySchedule($time)`  
 
+
+
+Now , it's time to explain how to figure out the part the expression matchs the part of time or not.  
+`$isMatch=$schedule->matchCronExpression($partOfExpr,$partOfTime);`  
+
+First of all, you have to know that how many types the $partOfExpr could be  
+   1: ALL  "`*`"  
+      In this situation , it will always be matching
+   2: Mutiple options  "`\d,(\d,)*\d`".( we use 'Regular Expresion' to descrip this situation , \d means to be number)
+      In this situation ,  each `\d` will be used to try to match $partOfTime .Result will be matching if any of them matches $partOfTime.  
+
+      
 I assume that you are trying to match $expr with $num ,here are several situations and variables ($expr,$from,$to,$mod)
 you need figure out what they really are
 situation 
