@@ -2,6 +2,8 @@
 
 `$isMatch=$schedule->matchCronExpression($expr,$num);`
 
+The expression of cron job contains 5 part, looks like '`* * * * *`'.  each part of it represents 'minute' 'hour' 'the day of the month' 'month' 'the day of the week'
+
 
 I assume that you are trying to match $expr with $num ,here are several situations and variables ($expr,$from,$to,$mod)
 you need figure out what they really are
