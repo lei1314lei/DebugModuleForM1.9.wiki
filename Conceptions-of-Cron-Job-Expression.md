@@ -38,8 +38,7 @@ First of all, you have to know that how many types the $partOfExpr could be
 **Below is a demo to show some examples , you can run it in your Magento project to see the result**
       
 `<?php  
-        $schedule = Mage::getModel('cron/schedule');
-
+        $schedule = Mage::getModel('cron/schedule');  
         $conditions=array(
             array("expr"=>"*","num"=>3),
             array("expr"=>"1,2,3","num"=>3 ),
@@ -52,12 +51,12 @@ First of all, you have to know that how many types the $partOfExpr could be
 
         );
 
-        `foreach($conditions as $condition)`
-        `{`
-            `extract($condition);`
-            `$isMatch=$schedule->matchCronExpression($expr,$num);`
+        foreach($conditions as $condition)
+        {
+            extract($condition);
+            $isMatch=$schedule->matchCronExpression($expr,$num);
 
-            `echo "<hr>","expression '$expr'' ".($isMatch?" ":"not ")."match num '$num''";`
+            echo "<hr>","expression '$expr'' ".($isMatch?" ":"not ")."match num '$num''";
 
-        `}`
-`?>`
+        }
+?>`
