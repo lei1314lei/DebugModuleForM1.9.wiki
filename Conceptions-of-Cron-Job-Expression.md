@@ -16,12 +16,12 @@ Only if all parts of the expression match the parts of $time($time is a timestam
 Now , it's time to explain how to figure out the part the expression matchs the part of time or not.  
 `$isMatch=$schedule->matchCronExpression($partOfExpr,$partOfTime);`  
 
-First of all, you have to know that how many types the $partOfExpr could be  
-   **1: ALL  "`*`"  **
+**First of all, you have to know that how many types the $partOfExpr could be ** 
+   1: ALL  "`*`"  
       In this situation , result will always be matching.  
-   **2: Mutiple options**  "`\d,(\d,)*\d`".( we use 'Regular Expresion' to descrip this situation , \d means to be number)  
+   2: Mutiple options  "`\d,(\d,)*\d`". ( we use 'Regular Expresion' to descrip this situation , \d means to be number)  
       In this situation ,  each `\d` will be used to try to match $partOfTime .Result will be matching if any of them matches $partOfTime.  
-   **3: Modulus **  
+   3: Modulus 
       In this situation , $partOfExpr could be looks like "`$expr/$mod` or "`$expr`".  
       First one we call "Implicit  declaration" , the second one we call "Explicit declaration of $mod".  In Implicit  declaration , $mod will be treated as 1.  
      Now , we know how to figure out what $mod is . Next , We have to figure out what $from and $to are by $expr .  
