@@ -16,7 +16,7 @@ Only if all parts of the expression match the parts of $time($time is a timestam
 Now , it's time to explain how to figure out the part the expression matchs the part of time or not.  
 `$isMatch=$schedule->matchCronExpression($partOfExpr,$partOfTime);`  
 
-**First of all, you have to know that how many types the $partOfExpr could be ** 
+First of all, you have to know that how many types the $partOfExpr could be 
    1: ALL  "`*`"  
       In this situation , result will always be matching.  
    2: Mutiple options  "`\d,(\d,)*\d`". ( we use 'Regular Expresion' to descrip this situation , \d means to be number)  
