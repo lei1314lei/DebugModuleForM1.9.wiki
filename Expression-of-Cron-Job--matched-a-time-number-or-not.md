@@ -7,7 +7,7 @@ Each part of it respectively represents `'minute' 'hour' 'the day of the month' 
  
 Only if all parts of the expression match the parts of $time, then the $time will be set as ScheduledAt of the $schedule  
 
-`$schedule = Mage::getModel('cron/schedule');`
+`$schedule = Mage::getModel('cron/schedule');`  
 `$schedule->setJobCode($jobCode)`  
          `->setCronExpr($cronExpr)`  
          `->setStatus(Mage_Cron_Model_Schedule::STATUS_PENDING);`  
