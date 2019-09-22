@@ -1,3 +1,5 @@
+# What does cron job expression looks like? And what does it mean?
+
 Assuming that we've got an cron job expression $cronExpr '`* * * * *`'  
 Noticing that the expression of cron job should contains 5 part.    
 Each part of it respectively represents `'minute' 'hour' 'the day of the month' 'month' 'the day of the week'`.  
@@ -9,22 +11,25 @@ Only if all parts of the expression match the parts of $time($time is a timestam
          `->setStatus(Mage_Cron_Model_Schedule::STATUS_PENDING);`  
 `$schedule ->trySchedule($time)`  
 
-
+# What the rules are followed when determining 'cron job expression' matchs the time or not?
 
 Now , it's time to explain how to figure out the part the expression matchs the part of time or not.  
 `$isMatch=$schedule->matchCronExpression($partOfExpr,$partOfTime);`  
 
 First of all, you have to know that how many types the $partOfExpr could be  
-   1: ALL  "`*`"  
+   **1: ALL  "`*`"  **
       In this situation , result will always be matching.  
-   2: Mutiple options  "`\d,(\d,)*\d`".( we use 'Regular Expresion' to descrip this situation , \d means to be number)  
+   **2: Mutiple options**  "`\d,(\d,)*\d`".( we use 'Regular Expresion' to descrip this situation , \d means to be number)  
       In this situation ,  each `\d` will be used to try to match $partOfTime .Result will be matching if any of them matches $partOfTime.  
-   3: Modulus "`$from-$to/$mod`"  
-      In this situation, The expression `($num>=$from) && ($num<=$to) && ($num%$mod===0)` will determin $partOfExpr matchs $partOfTime or not.  
-       3.1:  About $mod:  
-             3.1.1:Implicit declaration of $mod , it could be "`*`" ; "`\d`"  ; "`\d-\d`" .   
-                   In this situation, $mod will be treated as 1
-             3.1.1:Explicit declaration of $mod , it could be "`*/$mod`" ; "`\d/$mod`"  ; "`\d-\d/$mod`" .   
+   **3: Modulus **  
+      In this situation , $partOfExpr could be looks like "`$expr/$mod` or "`$expr`".  
+      First one we call "Implicit  declaration" , the second one we call "Explicit declaration of $mod".  In Implicit  declaration , $mod will be treated as 1.  
+     Now , we know how to figure out what $mod is . Next , We have to figure out what $from and $to are by $expr .  
+     Then The expression `($num>=$from) && ($num<=$to) && ($num%$mod===0)` will determin $partOfExpr matchs $partOfTime or not.  
+     
+     **Figure out $from and $to by  $expr**
+       3.2:  About how to figure out what $from and $to are  
+             3.2.1:
 
       
 I assume that you are trying to match $expr with $num ,here are several situations and variables ($expr,$from,$to,$mod)
