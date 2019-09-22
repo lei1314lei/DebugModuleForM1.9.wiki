@@ -2,7 +2,7 @@
 
 `$isMatch=$schedule->matchCronExpression($expr,$num);`
 
-The expression of cron job contains 5 part, looks like '`* * * * *`'.
+The expression of cron job contains 5 part, looks like '`* * * * *`'.  
 Each part of it represents 'minute' 'hour' 'the day of the month' 'month' 'the day of the week'
 
 
