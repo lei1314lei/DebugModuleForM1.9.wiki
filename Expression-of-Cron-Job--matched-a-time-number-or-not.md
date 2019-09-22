@@ -1,10 +1,17 @@
-`$schedule = Mage::getModel('cron/schedule');`
+
 
 `$isMatch=$schedule->matchCronExpression($expr,$num);`
 
 The expression of cron job contains 5 part, looks like '`* * * * *`'.  
-Each part of it respectively represents `'minute' 'hour' 'the day of the month' 'month' 'the day of the week'`
+Each part of it respectively represents `'minute' 'hour' 'the day of the month' 'month' 'the day of the week'`  
+ 
+Only if all parts of the expression match the parts of $time, then the $time will be set as ScheduledAt of the $schedule  
 
+`$schedule = Mage::getModel('cron/schedule');`
+`$schedule->setJobCode($jobCode)`
+         `->setCronExpr($cronExpr)`
+         `->setStatus(Mage_Cron_Model_Schedule::STATUS_PENDING);`
+`$schedule ->trySchedule($time)`
 
 I assume that you are trying to match $expr with $num ,here are several situations and variables ($expr,$from,$to,$mod)
 you need figure out what they really are
