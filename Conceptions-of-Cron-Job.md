@@ -17,8 +17,14 @@ Now , it's time to explain how to figure out the part the expression matchs the 
 First of all, you have to know that how many types the $partOfExpr could be  
    1: ALL  "`*`"  
       In this situation , result will always be matching.  
-   2: Mutiple options  "`\d,(\d,)*\d`".( we use 'Regular Expresion' to descrip this situation , \d means to be number)
+   2: Mutiple options  "`\d,(\d,)*\d`".( we use 'Regular Expresion' to descrip this situation , \d means to be number)  
       In this situation ,  each `\d` will be used to try to match $partOfTime .Result will be matching if any of them matches $partOfTime.  
+   3: Modulus "`$from-$to/$mod`"  
+      In this situation, The expression `($num>=$from) && ($num<=$to) && ($num%$mod===0)` will determin $partOfExpr matchs $partOfTime or not.  
+       3.1:  About $mod:  
+             3.1.1:Implicit declaration of $mod , it could be "`*`" ; "`\d`"  ; "`\d-\d`" .   
+                   In this situation, $mod will be treated as 1
+             3.1.1:Explicit declaration of $mod , it could be "`*/$mod`" ; "`\d/$mod`"  ; "`\d-\d/$mod`" .   
 
       
 I assume that you are trying to match $expr with $num ,here are several situations and variables ($expr,$from,$to,$mod)
