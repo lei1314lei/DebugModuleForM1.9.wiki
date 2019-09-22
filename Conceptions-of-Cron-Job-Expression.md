@@ -38,19 +38,19 @@ First of all, you have to know that how many types the $partOfExpr could be
 **Below is a demo to show some examples , you can run it in your Magento project to see the result**
       
 `<?php`  
-        `$schedule = Mage::getModel('cron/schedule');`
+        $schedule = Mage::getModel('cron/schedule');
 
-        `$conditions=array(`
-            `array("expr"=>"*","num"=>3),`
-            `array("expr"=>"1,2,3","num"=>3 ),`
-            `array("expr"=>"*/3","num"=>3 ),`
-            `array("expr"=>"1-12/3","num"=>3),`
-            `array("expr"=>"1-13/6","num"=>3),`
-            `array("expr"=>"1-13/2","num"=>6),`
-            `array("expr"=>"12/3","num"=>3),`
+        $conditions=array(
+            array("expr"=>"*","num"=>3),
+            array("expr"=>"1,2,3","num"=>3 ),
+            array("expr"=>"*/3","num"=>3 ),
+            array("expr"=>"1-12/3","num"=>3),
+            array("expr"=>"1-13/6","num"=>3),
+            array("expr"=>"1-13/2","num"=>6),
+            array("expr"=>"12/3","num"=>3),
 
 
-        `);`
+        );
 
         `foreach($conditions as $condition)`
         `{`
