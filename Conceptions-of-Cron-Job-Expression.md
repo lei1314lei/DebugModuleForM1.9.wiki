@@ -37,7 +37,7 @@ First of all, you have to know that how many types the $partOfExpr could be
 
 **Below is a demo to show some examples , you can run it in your Magento project to see the result**
       
-`<?php`
+`<?php`  
         `$schedule = Mage::getModel('cron/schedule');`
 
         `$conditions=array(`
