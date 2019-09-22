@@ -1,0 +1,31 @@
+I assume that you are trying to match $expr with $num ,here are several situations and variables ($expr,$from,$to,$mod)
+you need figure out what they really are
+situation 1: if the $expr is '* '
+always be treated as ture
+
+situation 2: if the $expr is like '\d,\d,\d'
+every single number(\d) will be used to match $num , this situation will be treated as ture if there is any one of them equal to $num
+
+situation 3: '$expr' means to be '$form-$to/$mod '
+In this situation : the rule of matching will to be '($num>=$from) && ($num<=$to) && ($num%$mod===0);'
+Next, I'll tell how to figure out what $form/$to/$mod is by $expr
+
+For $mod ,there are two situations.
+If $epxr doesn't contain '/' , then $mod will be 1 ;
+If $epxr can be separated by '/' into two parts ,then the second part will be tread as $mod
+For some instances:
+$mod will be 1 in those $expr '*' or '12' or '20-30'
+$mod will be 3 in the $expr '*/3' or '12/3' or '20-30/3'
+
+For $from and $to , there are several situations.
+If $expr is '*' or '*/$mod' , then $form is 0 and $to is 60
+If $expr is '12' or '12/$mod' , then $form is 12 and $to is 12
+If $expr is '20-30/$mod' or '20-30/$mod' , then $form is 20 and $to is 30
+
+expression '*'' match num '3''
+expression '1,2,3'' match num '3''
+expression '*/3'' match num '3''
+expression '1-12/3'' match num '3''
+expression '1-13/6'' not match num '3''
+expression '1-13/2'' match num '6''
+expression '12/3'' not match num '3''
