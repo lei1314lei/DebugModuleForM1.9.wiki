@@ -1,6 +1,5 @@
-
-
 `$schedule = Mage::getModel('cron/schedule');`
+
 `$isMatch=$schedule->matchCronExpression($expr,$num);`
 
 
