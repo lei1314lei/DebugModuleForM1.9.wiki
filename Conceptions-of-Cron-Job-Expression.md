@@ -27,7 +27,7 @@ First of all, you have to know that how many types the $partOfExpr could be
      Now , we know how to figure out what $mod is . Next , We have to figure out what $from and $to are by $expr .  
      Then The expression `($num>=$from) && ($num<=$to) && ($num%$mod===0)` will be used to determin $partOfExpr matchs $partOfTime or not.  
      
-     **Figure out $from and $to by  $expr**
+     Figure out $from and $to by  $expr  
      Here are three situations:  
      a: $expr is `*` , then $from is 0 and $to is 60  
      b: $expr is like `\d` , then $from is \d and $to is \d  
