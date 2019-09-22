@@ -1,4 +1,4 @@
-## What does cron job expression looks like? And what does it mean?
+## What does 'cron job expression' looks like? And what does it mean?
 
 Assuming that we've got an cron job expression $cronExpr '`* * * * *`'  
 Noticing that the expression of cron job should contains 5 part.    
